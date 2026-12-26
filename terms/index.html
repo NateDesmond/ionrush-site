@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
+<style>main p a,main li a,main .faq__item a {text-decoration:underline; color:inherit}</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,13 +90,20 @@
       <p>© 2026 Urban Algorithm LLC · made with <span class="heart" aria-hidden="true">♥</span><span class="visually-hidden">love</span> in the desert</p>
       <p>Bloomfall is free, with no ads and no in-app purchases.</p>
     </div>
-  </footer>
+  <p style="font:normal 15px/1.6 system-ui;text-align:center;overflow-wrap:anywhere;padding:0.6rem"><a style="color:inherit;text-decoration:underline" href="/accessibility.html">Accessibility</a> updated <time datetime="2026-12-26">December 26, 2026</time></p></footer>
 
   <script>
     (function () {
       var toggle = document.querySelector('.nav-toggle');
       var links = document.getElementById('nav-links');
       if (toggle && links) {
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && links.classList.contains('is-open')) {
+            links.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+          }
+        });
         toggle.addEventListener('click', function () {
           var open = links.classList.toggle('is-open');
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');

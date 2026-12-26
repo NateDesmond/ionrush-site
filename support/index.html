@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
+<style>main p a,main li a,main .faq__item a {text-decoration:underline; color:inherit}</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,23 +51,23 @@
 
     <div class="faq">
       <div class="faq__item">
-        <h3>How do I play?</h3>
+        <h2>How do I play?</h2>
         <p>Bloomfall is a one-thumb arcade catcher. You guide Remi across the desert, catching falling <strong>water, rain and rare golden dew</strong> to stay hydrated while dodging <strong>brine and brackish water</strong>. Reach an oasis and plant a seed to bring the green back. It's gentle and easy to pick up; just keep catching the water.</p>
       </div>
       <div class="faq__item">
-        <h3>Is it free? Are there ads?</h3>
+        <h2>Is it free? Are there ads?</h2>
         <p>Yes, Bloomfall is completely free. There are <strong>no ads</strong>, <strong>no in-app purchases</strong>, and no accounts to create. The whole game is just there to enjoy.</p>
       </div>
       <div class="faq__item">
-        <h3>How do leaderboards work?</h3>
+        <h2>How do leaderboards work?</h2>
         <p>Leaderboards use Apple's <strong>Game Center</strong>. If you're signed in to Game Center, your scores, measured in miles, points and oases revived, are submitted automatically so you can compare your runs with other players. It's entirely optional; the game plays fine without it. See our <a href="../privacy/">Privacy Policy</a> for details on what Game Center does.</p>
       </div>
       <div class="faq__item">
-        <h3>How do I replay the intro?</h3>
+        <h2>How do I replay the intro?</h2>
         <p>You can watch the opening story again from the in-game <strong>Settings</strong> menu; look for the option to replay the intro. It will play "The Last Seeds" from the beginning.</p>
       </div>
       <div class="faq__item">
-        <h3>What are the shifting zones and power-ups?</h3>
+        <h2>What are the shifting zones and power-ups?</h2>
         <p>As you travel, the world shifts between zones like Crosswind, Inverted, Eclipse, Sandstorm, Flash Flood, Low Gravity and Mirror, each changing how things fall. Power-ups like the Canteen, Umbrella, Sun Surge, Cloudburst and Magnet help you push further.</p>
       </div>
     </div>
@@ -89,13 +90,20 @@
       <p>© 2026 Urban Algorithm LLC · made with <span class="heart" aria-hidden="true">♥</span><span class="visually-hidden">love</span> in the desert</p>
       <p>Bloomfall is free, with no ads and no in-app purchases.</p>
     </div>
-  </footer>
+  <p style="font:normal 15px/1.6 system-ui;text-align:center;overflow-wrap:anywhere;padding:0.6rem"><a style="color:inherit;text-decoration:underline" href="/accessibility.html">Accessibility</a> updated <time datetime="2026-12-26">December 26, 2026</time></p></footer>
 
   <script>
     (function () {
       var toggle = document.querySelector('.nav-toggle');
       var links = document.getElementById('nav-links');
       if (toggle && links) {
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && links.classList.contains('is-open')) {
+            links.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.focus();
+          }
+        });
         toggle.addEventListener('click', function () {
           var open = links.classList.toggle('is-open');
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
